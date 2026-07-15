@@ -4,6 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>sanloso.com | Sitio en Construcción</title>
+    <meta name="description" content="sanloso.com está en construcción. Estamos preparando el despliegue final del sitio.">
+    <meta property="og:title" content="sanloso.com | Sitio en Construcción">
+    <meta property="og:description" content="Estamos estructurando el entorno de desarrollo. Este espacio se encuentra en mantenimiento activo.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sanloso.com">
+    <meta name="theme-color" content="#0b0f13">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230b0f13'/%3E%3Cpath d='M50 15 L82 30 C82 65 50 88 50 88 C50 88 18 65 18 30 Z' fill='none' stroke='%23ff7b00' stroke-width='6'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-color: #0b0f13;
@@ -29,7 +39,7 @@
                 linear-gradient(90deg, rgba(0,0,0,0.4) 1px, transparent 1px);
             background-size: 100% 100%, 20px 20px, 20px 20px;
             color: var(--text-primary);
-            font-family: 'Impact', 'Arial Black', -apple-system, sans-serif;
+            font-family: 'Anton', 'Impact', 'Arial Black', -apple-system, sans-serif;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -67,6 +77,8 @@
         }
         .industrial-panel::before { top: 15px; left: 15px; }
         .industrial-panel::after { top: 15px; right: 15px; }
+        .panel-corners::before { bottom: 15px; left: 15px; }
+        .panel-corners::after { bottom: 15px; right: 15px; }
 
         /* Contenedor de la Mascota */
         .shield-bear-container {
@@ -95,13 +107,13 @@
         }
 
         h1 {
-            font-size: 48px;
+            font-size: clamp(28px, 8vw, 48px);
             text-transform: uppercase;
             letter-spacing: 1px;
             color: #ffffff;
             margin-bottom: 20px;
             text-shadow: 3px 3px 0px #161b22, 0 0 20px rgba(255, 123, 0, 0.4);
-            font-family: 'Impact', 'Arial Black', sans-serif;
+            font-family: 'Anton', 'Impact', 'Arial Black', sans-serif;
             font-weight: 900;
         }
 
@@ -135,11 +147,11 @@
                 #161b22 12px,
                 #161b22 24px
             );
-            background-size: 34px 34px; /* Tamaño del patrón para que la transición sea fluida */
+            background-size: 34px 34px;
             height: 100%;
-            width: 85%; /* Muestra que el trabajo está casi listo */
+            width: 100%;
             box-shadow: inset 0 -2px 5px rgba(0,0,0,0.4);
-            animation: moveStripes 1.2s linear infinite; /* Hace que se mueva constantemente */
+            animation: moveStripes 1.2s linear infinite;
         }
 
         /* Animación para desplazar la barra de progreso */
@@ -191,20 +203,44 @@
                 box-shadow: 0 0 0 0 rgba(57, 211, 83, 0);
             }
         }
+
+        /* Spotlight que sigue al cursor sobre el panel */
+        .spotlight {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                circle 220px at var(--mx, 50%) var(--my, 50%),
+                rgba(255, 123, 0, 0.15),
+                transparent 70%
+            );
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .industrial-panel.has-spotlight .spotlight {
+            opacity: 1;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .progress-stripes,
+            .status-dot {
+                animation: none;
+            }
+            .spotlight {
+                display: none;
+            }
+        }
     </style>
 </head>
 <body>
 
     <div class="industrial-panel">
         <div class="panel-corners"></div>
-        <style>
-            .panel-corners::before { bottom: 15px; left: 15px; }
-            .panel-corners::after { bottom: 15px; right: 15px; }
-        </style>
+        <div class="spotlight" aria-hidden="true"></div>
 
         <!-- Escudo del Oso con gafas de seguridad (Vectorial de Alto Contraste - Corregido) -->
         <div class="shield-bear-container">
-            <svg viewBox="0 0 200 200" width="100%" height="100%">
+            <svg viewBox="0 0 200 200" width="100%" height="100%" role="img" aria-label="Mascota de sanloso.com: oso con gafas de seguridad industriales">
                 <!-- Escudo de Acero de Fondo -->
                 <path d="M 100,10 L 170,35 C 170,120 100,185 100,185 C 100,185 30,120 30,35 Z" 
                       fill="#1e242b" stroke="#3e4752" stroke-width="6" stroke-linejoin="round"/>
@@ -280,5 +316,26 @@
         </div>
     </div>
 
+    <script>
+        var panel = document.querySelector('.industrial-panel');
+        var canHover = window.matchMedia('(pointer: fine)').matches;
+        var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (panel && canHover && !reducedMotion) {
+            panel.addEventListener('mouseenter', function () {
+                panel.classList.add('has-spotlight');
+            });
+            panel.addEventListener('mouseleave', function () {
+                panel.classList.remove('has-spotlight');
+            });
+            panel.addEventListener('mousemove', function (e) {
+                var rect = panel.getBoundingClientRect();
+                var x = ((e.clientX - rect.left) / rect.width) * 100;
+                var y = ((e.clientY - rect.top) / rect.height) * 100;
+                panel.style.setProperty('--mx', x + '%');
+                panel.style.setProperty('--my', y + '%');
+            });
+        }
+    </script>
 </body>
 </html>
