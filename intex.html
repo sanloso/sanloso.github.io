@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sanloso.com | Sitio en Construcción</title>
+    <style>
+        :root {
+            --bg-color: #0b0f13;
+            --card-bg: #141a21;
+            --accent-orange: #ff7b00;
+            --accent-yellow: #ffb700;
+            --text-primary: #f0f6fc;
+            --text-secondary: #c9d1d9;
+            --border-color: #30363d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 50% 20%, rgba(255, 123, 0, 0.1) 0%, transparent 50%),
+                linear-gradient(rgba(0,0,0,0.4) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,0.4) 1px, transparent 1px);
+            background-size: 100% 100%, 20px 20px, 20px 20px;
+            color: var(--text-primary);
+            font-family: 'Impact', 'Arial Black', -apple-system, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Contenedor Principal Estilo Industrial */
+        .industrial-panel {
+            background-color: var(--card-bg);
+            border: 3px solid #21262d;
+            border-top: 6px solid var(--accent-orange);
+            border-radius: 12px;
+            padding: 50px 40px;
+            max-width: 750px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(255, 123, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Remaches metálicos en las esquinas */
+        .industrial-panel::before, .industrial-panel::after,
+        .panel-corners::before, .panel-corners::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, #8b949e 20%, #30363d 80%);
+            border: 1px solid #161b22;
+            border-radius: 50%;
+            box-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+        .industrial-panel::before { top: 15px; left: 15px; }
+        .industrial-panel::after { top: 15px; right: 15px; }
+
+        /* Contenedor de la Mascota */
+        .shield-bear-container {
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 35px auto;
+            position: relative;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.7));
+        }
+
+        /* Etiqueta de Dominio Desplazada */
+        .domain-tag {
+            background: linear-gradient(90deg, #ff7b00 0%, #ffb700 100%);
+            color: #0b0f13;
+            font-size: 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 8px 24px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(255, 123, 0, 0.4);
+            transform: skewX(-10deg);
+            border: 2px solid #ffffff;
+        }
+
+        h1 {
+            font-size: 48px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffffff;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0px #161b22, 0 0 20px rgba(255, 123, 0, 0.4);
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            font-weight: 900;
+        }
+
+        p {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.7;
+            max-width: 600px;
+            margin: 0 auto 35px auto;
+            font-weight: 500;
+        }
+
+        /* Barra de advertencia industrial (Franjas amarillas y negras) */
+        .progress-indicator {
+            background-color: #161b22;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            height: 18px;
+            width: 80%;
+            margin: 0 auto 35px auto;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .progress-stripes {
+            background: repeating-linear-gradient(
+                -45deg,
+                #fcb000,
+                #fcb000 12px,
+                #161b22 12px,
+                #161b22 24px
+            );
+            background-size: 34px 34px; /* Tamaño del patrón para que la transición sea fluida */
+            height: 100%;
+            width: 85%; /* Muestra que el trabajo está casi listo */
+            box-shadow: inset 0 -2px 5px rgba(0,0,0,0.4);
+            animation: moveStripes 1.2s linear infinite; /* Hace que se mueva constantemente */
+        }
+
+        /* Animación para desplazar la barra de progreso */
+        @keyframes moveStripes {
+            from {
+                background-position: 0 0;
+            }
+            to {
+                background-position: 34px 0;
+            }
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #161b22;
+            border: 1px solid var(--border-color);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-family: -apple-system, sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            color: #8b949e;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background-color: #39d353;
+            border-radius: 50%;
+            animation: pulseGlow 2s infinite ease-in-out; /* Animación de parpadeo suave */
+        }
+
+        /* Animación de parpadeo con brillo (glow) para el indicador de estado */
+        @keyframes pulseGlow {
+            0% {
+                transform: scale(0.9);
+                box-shadow: 0 0 0 0 rgba(57, 211, 83, 0.7);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 8px rgba(57, 211, 83, 0);
+            }
+            100% {
+                transform: scale(0.9);
+                box-shadow: 0 0 0 0 rgba(57, 211, 83, 0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="industrial-panel">
+        <div class="panel-corners"></div>
+        <style>
+            .panel-corners::before { bottom: 15px; left: 15px; }
+            .panel-corners::after { bottom: 15px; right: 15px; }
+        </style>
+
+        <!-- Escudo del Oso con gafas de seguridad (Vectorial de Alto Contraste - Corregido) -->
+        <div class="shield-bear-container">
+            <svg viewBox="0 0 200 200" width="100%" height="100%">
+                <!-- Escudo de Acero de Fondo -->
+                <path d="M 100,10 L 170,35 C 170,120 100,185 100,185 C 100,185 30,120 30,35 Z" 
+                      fill="#1e242b" stroke="#3e4752" stroke-width="6" stroke-linejoin="round"/>
+                
+                <!-- Borde de luz naranja interno en el escudo -->
+                <path d="M 100,18 L 160,40 C 160,113 100,172 100,172 C 100,172 40,113 40,40 Z" 
+                      fill="none" stroke="#ff7b00" stroke-width="2" opacity="0.6"/>
+
+                <!-- Base de la Cabeza del Oso -->
+                <circle cx="100" cy="115" r="55" fill="#5c3d24" stroke="#161b22" stroke-width="4"/>
+
+                <!-- Orejas del Oso -->
+                <g>
+                    <!-- Oreja Izquierda -->
+                    <circle cx="55" cy="72" r="18" fill="#5c3d24" stroke="#161b22" stroke-width="4" />
+                    <circle cx="55" cy="72" r="10" fill="#2d1c0f" />
+                    
+                    <!-- Oreja Derecha -->
+                    <circle cx="145" cy="72" r="18" fill="#5c3d24" stroke="#161b22" stroke-width="4" />
+                    <circle cx="145" cy="72" r="10" fill="#2d1c0f" />
+                </g>
+
+                <!-- Ceño fruncido marcado -->
+                <path d="M 60,82 Q 100,68 140,82" fill="none" stroke="#161b22" stroke-width="5" stroke-linecap="round"/>
+
+                <!-- Gafas de Seguridad Industriales -->
+                <g>
+                    <!-- Cristal Izquierdo -->
+                    <path d="M 52,98 C 52,85 92,85 95,98 C 95,115 52,115 52,98 Z" fill="rgba(88, 166, 255, 0.25)" stroke="#161b22" stroke-width="4"/>
+                    <!-- Cristal Derecho -->
+                    <path d="M 148,98 C 148,85 108,85 105,98 C 105,115 148,115 148,98 Z" fill="rgba(88, 166, 255, 0.25)" stroke="#161b22" stroke-width="4"/>
+                    
+                    <!-- Reflejos en el cristal de las gafas -->
+                    <path d="M 58,95 L 75,95" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+                    <path d="M 112,95 L 129,95" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+                    
+                    <!-- Montura/Puente de las gafas -->
+                    <rect x="94" y="94" width="12" height="5" fill="#161b22" rx="2"/>
+                    <path d="M 45,98 L 52,98" stroke="#161b22" stroke-width="4"/>
+                    <path d="M 148,98 L 155,98" stroke="#161b22" stroke-width="4"/>
+                </g>
+
+                <!-- Hocico y boca -->
+                <g>
+                    <path d="M 80,122 C 80,107 120,107 120,122 C 120,142 80,142 80,122 Z" fill="#e2b48c" stroke="#161b22" stroke-width="3"/>
+                    <!-- Nariz -->
+                    <path d="M 90,120 Q 100,110 110,120 Q 100,130 90,120 Z" fill="#161b22"/>
+                    <!-- Boca -->
+                    <line x1="100" y1="125" x2="100" y2="136" stroke="#161b22" stroke-width="3"/>
+                    <path d="M 90,134 Q 100,139 110,134" fill="none" stroke="#161b22" stroke-width="3" stroke-linecap="round"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Dominio de Marca -->
+        <div class="domain-tag">sanloso.com</div>
+
+        <!-- Título Potente -->
+        <h1>Sitio en Construcción</h1>
+
+        <!-- Mensaje -->
+        <p>Estamos estructurando el entorno de desarrollo. Este espacio se encuentra en mantenimiento activo mientras preparamos el despliegue final en GitHub Pages.</p>
+
+        <!-- Barra de Advertencia de Obra Animada -->
+        <div class="progress-indicator">
+            <div class="progress-stripes"></div>
+        </div>
+
+        <!-- Estado en Vivo Animado -->
+        <div class="status-badge">
+            <span class="status-dot"></span>
+            Trabajo de campo activo
+        </div>
+    </div>
+
+</body>
+</html>
