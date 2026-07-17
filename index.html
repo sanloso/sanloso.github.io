@@ -1,333 +1,280 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>sanloso.com | Sitio en Construcción</title>
-    <meta name="description" content="sanloso.com está en construcción. Estamos preparando el despliegue final del sitio.">
-    <meta property="og:title" content="sanloso.com | Sitio en Construcción">
-    <meta property="og:description" content="Estamos estructurando el entorno de desarrollo. Este espacio se encuentra en mantenimiento activo.">
+    <title>sanloso.com | Buscando café</title>
+    <meta name="description"
+        content="sanloso.com está convirtiendo cafeína en código. Volvemos en cuanto arreglemos el último bug (o encontremos más café).">
+    <meta property="og:title" content="sanloso.com | Buscando café">
+    <meta property="og:description"
+        content="Estamos convirtiendo cafeína en código. El sitio estará listo en cuanto arreglemos ese último 'bug' (o encontremos más café).">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sanloso.com">
-    <meta name="theme-color" content="#0b0f13">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0f13'/%3E%3Cg fill='%23ff7b00'%3E%3Ccircle cx='28' cy='34' r='11'/%3E%3Ccircle cx='72' cy='34' r='11'/%3E%3Ccircle cx='50' cy='58' r='28'/%3E%3C/g%3E%3Ccircle cx='28' cy='34' r='5' fill='%230b0f13'/%3E%3Ccircle cx='72' cy='34' r='5' fill='%230b0f13'/%3E%3C/svg%3E">
+    <meta name="theme-color" content="#121214">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23121214'/%3E%3Crect x='24' y='40' width='38' height='32' rx='8' fill='%234daafc'/%3E%3Cpath d='M62 48 q15 0 15 8 t-15 8' fill='none' stroke='%234daafc' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M34 36 q5 -6 0 -12 q-5 -6 0 -12' stroke='%234daafc' stroke-width='4' fill='none' stroke-linecap='round' opacity='0.8'/%3E%3Cpath d='M48 36 q5 -6 0 -12 q-5 -6 0 -12' stroke='%234daafc' stroke-width='4' fill='none' stroke-linecap='round' opacity='0.8'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --bg-color: #0b0f13;
-            --card-bg: #141a21;
-            --accent-orange: #ff7b00;
-            --accent-yellow: #ffb700;
-            --text-primary: #f0f6fc;
-            --text-secondary: #c9d1d9;
-            --border-color: #30363d;
-        }
-
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
         body {
-            background-color: var(--bg-color);
-            background-image: 
-                radial-gradient(circle at 50% 20%, rgba(255, 123, 0, 0.1) 0%, transparent 50%),
-                linear-gradient(rgba(0,0,0,0.4) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0,0,0,0.4) 1px, transparent 1px);
-            background-size: 100% 100%, 20px 20px, 20px 20px;
-            color: var(--text-primary);
-            font-family: 'Anton', 'Impact', 'Arial Black', -apple-system, sans-serif;
+            background-color: #121214;
+            color: #e1e1e6;
             display: flex;
             align-items: center;
             justify-content: center;
             min-height: 100vh;
-            padding: 20px;
-            overflow-x: hidden;
+            padding: 40px 20px;
         }
 
-        /* Contenedor Principal Estilo Industrial */
-        .industrial-panel {
-            background-color: var(--card-bg);
-            border: 3px solid #21262d;
-            border-top: 6px solid var(--accent-orange);
-            border-radius: 12px;
-            padding: 50px 40px;
-            max-width: 750px;
+        .container {
+            max-width: 1100px;
             width: 100%;
-            text-align: center;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(255, 123, 0, 0.05);
-            position: relative;
-            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 60px;
         }
 
-        /* Remaches metálicos en las esquinas */
-        .industrial-panel::before, .industrial-panel::after,
-        .panel-corners::before, .panel-corners::after {
-            content: '';
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            background: radial-gradient(circle, #8b949e 20%, #30363d 80%);
-            border: 1px solid #161b22;
-            border-radius: 50%;
-            box-shadow: 1px 1px 2px rgba(0,0,0,0.8);
-        }
-        .industrial-panel::before { top: 15px; left: 15px; }
-        .industrial-panel::after { top: 15px; right: 15px; }
-        .panel-corners::before { bottom: 15px; left: 15px; }
-        .panel-corners::after { bottom: 15px; right: 15px; }
-
-        /* Contenedor de la Mascota */
-        .shield-bear-container {
-            width: 220px;
-            height: 220px;
-            margin: 0 auto 35px auto;
-            position: relative;
-            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.7));
+        @media (min-width: 992px) {
+            .container {
+                flex-direction: row;
+                justify-content: space-between;
+                gap: 40px;
+            }
         }
 
-        /* Etiqueta de Dominio Desplazada */
-        .domain-tag {
-            background: linear-gradient(90deg, #ff7b00 0%, #ffb700 100%);
-            color: #0b0f13;
-            font-size: 20px;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            padding: 8px 24px;
-            border-radius: 4px;
-            display: inline-block;
-            margin-bottom: 25px;
-            box-shadow: 0 4px 15px rgba(255, 123, 0, 0.4);
-            transform: skewX(-10deg);
-            border: 2px solid #ffffff;
+        /* Lado izquierdo: Textos y enlaces minimalistas */
+        .content {
+            flex: 1;
+            max-width: 460px;
+        }
+
+        .brand {
+            font-family: 'Space Grotesk', -apple-system, sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 50px;
+            letter-spacing: 1px;
         }
 
         h1 {
-            font-size: clamp(28px, 8vw, 48px);
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            font-family: 'Space Grotesk', -apple-system, sans-serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 24px;
             color: #ffffff;
-            margin-bottom: 20px;
-            text-shadow: 3px 3px 0px #161b22, 0 0 20px rgba(255, 123, 0, 0.4);
-            font-family: 'Anton', 'Impact', 'Arial Black', sans-serif;
-            font-weight: 900;
+            letter-spacing: -1px;
         }
 
-        p {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            color: var(--text-secondary);
-            font-size: 16px;
-            line-height: 1.7;
-            max-width: 600px;
-            margin: 0 auto 35px auto;
+        p.lead {
+            font-size: 1.15rem;
+            color: #a8a8b3;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .links-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #62626e;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .links a {
+            color: #4daafc;
+            text-decoration: none;
             font-weight: 500;
+            font-size: 0.95rem;
+            padding: 4px 2px;
+            transition: color 0.2s ease;
         }
 
-        /* Barra de advertencia industrial (Franjas amarillas y negras) */
-        .progress-indicator {
-            background-color: #161b22;
-            border: 2px solid var(--border-color);
-            border-radius: 6px;
-            height: 18px;
-            width: 80%;
-            margin: 0 auto 35px auto;
-            overflow: hidden;
-            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+        .links a:hover {
+            color: #80c4ff;
+            text-decoration: underline;
         }
 
-        .progress-stripes {
-            background: repeating-linear-gradient(
-                -45deg,
-                #fcb000,
-                #fcb000 12px,
-                #161b22 12px,
-                #161b22 24px
-            );
-            background-size: 34px 34px;
-            height: 100%;
-            width: 100%;
-            box-shadow: inset 0 -2px 5px rgba(0,0,0,0.4);
-            animation: moveStripes 1.2s linear infinite;
+        .links a:focus-visible,
+        .copy-email:focus-visible {
+            outline: 2px solid #4daafc;
+            outline-offset: 4px;
+            border-radius: 2px;
         }
 
-        /* Animación para desplazar la barra de progreso */
-        @keyframes moveStripes {
-            from {
-                background-position: 0 0;
-            }
-            to {
-                background-position: 34px 0;
-            }
-        }
-
-        .status-badge {
+        .email-group {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            background-color: #161b22;
-            border: 1px solid var(--border-color);
-            padding: 8px 18px;
-            border-radius: 50px;
-            font-family: -apple-system, sans-serif;
-            font-size: 13px;
-            font-weight: bold;
-            color: #8b949e;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            gap: 6px;
         }
 
-        .status-dot {
-            width: 10px;
-            height: 10px;
-            background-color: #39d353;
-            border-radius: 50%;
-            animation: pulseGlow 2s infinite ease-in-out; /* Animación de parpadeo suave */
+        .copy-email {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            margin: -6px 0;
+            background: transparent;
+            border: 1px solid #33333a;
+            border-radius: 8px;
+            color: #a8a8b3;
+            cursor: pointer;
+            transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
         }
 
-        /* Animación de parpadeo con brillo (glow) para el indicador de estado */
-        @keyframes pulseGlow {
-            0% {
-                transform: scale(0.9);
-                box-shadow: 0 0 0 0 rgba(57, 211, 83, 0.7);
-            }
-            70% {
-                transform: scale(1);
-                box-shadow: 0 0 0 8px rgba(57, 211, 83, 0);
-            }
-            100% {
-                transform: scale(0.9);
-                box-shadow: 0 0 0 0 rgba(57, 211, 83, 0);
-            }
+        .copy-email:hover {
+            color: #80c4ff;
+            border-color: #4daafc;
         }
 
-        /* Spotlight que sigue al cursor sobre el panel */
-        .spotlight {
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(
-                circle 220px at var(--mx, 50%) var(--my, 50%),
-                rgba(255, 123, 0, 0.15),
-                transparent 70%
-            );
-            opacity: 0;
-            transition: opacity 0.3s ease;
+        .copy-email svg {
+            width: 15px;
+            height: 15px;
             pointer-events: none;
         }
-        .industrial-panel.has-spotlight .spotlight {
+
+        .copy-feedback {
+            font-size: 0.85rem;
+            color: #5fd98a;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .copy-feedback.visible {
             opacity: 1;
         }
 
+        /* Lado derecho: La ilustración limpia como protagonista */
+        .visual {
+            flex: 1.15;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .sticker-wrapper {
+            max-width: 600px;
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            background-color: #19161199;
+        }
+
+        .sticker-img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1200 / 670;
+            display: block;
+        }
+
         @media (prefers-reduced-motion: reduce) {
-            .progress-stripes,
-            .status-dot {
-                animation: none;
-            }
-            .spotlight {
-                display: none;
+
+            .links a,
+            .copy-email,
+            .copy-feedback {
+                transition: none;
             }
         }
     </style>
 </head>
+
 <body>
 
-    <div class="industrial-panel">
-        <div class="panel-corners"></div>
-        <div class="spotlight" aria-hidden="true"></div>
+    <div class="container">
+        <!-- Contenido -->
+        <div class="content">
+            <div class="brand">sanloso.com</div>
 
-        <!-- Escudo del Oso con gafas de seguridad (Vectorial de Alto Contraste - Corregido) -->
-        <div class="shield-bear-container">
-            <svg viewBox="0 0 200 200" width="100%" height="100%" role="img" aria-label="Mascota de sanloso.com: oso con gafas de seguridad industriales">
-                <!-- Escudo de Acero de Fondo (ancho constante donde va la cabeza, para que no se desborde) -->
-                <path d="M 100,12 L 172,44 L 172,158 L 100,196 L 28,158 L 28,44 Z"
-                      fill="#1e242b" stroke="#3e4752" stroke-width="6" stroke-linejoin="round"/>
+            <h1>Buscando el compilador.</h1>
+            <p class="lead">Estamos convirtiendo cafeína en código. El sitio estará listo en cuanto arreglemos ese
+                último 'bug' (o encontremos más café).</p>
 
-                <!-- Borde de luz naranja interno en el escudo -->
-                <path d="M 100,22 L 162,50 L 162,150 L 100,184 L 38,150 L 38,50 Z"
-                      fill="none" stroke="#ff7b00" stroke-width="2" opacity="0.6" stroke-linejoin="round"/>
-
-                <!-- Orejas del Oso (detrás de la cabeza para que queden unidas, sin costura) -->
-                <g>
-                    <circle cx="55" cy="48" r="20" fill="#5c3d24" stroke="#161b22" stroke-width="4"/>
-                    <circle cx="55" cy="48" r="9" fill="#2d1c0f"/>
-                    <circle cx="145" cy="48" r="20" fill="#5c3d24" stroke="#161b22" stroke-width="4"/>
-                    <circle cx="145" cy="48" r="9" fill="#2d1c0f"/>
-                </g>
-
-                <!-- Base de la Cabeza del Oso (grande, para que se note el escudo solo como marco fino) -->
-                <circle cx="100" cy="102" r="58" fill="#5c3d24" stroke="#161b22" stroke-width="4"/>
-
-                <!-- Hocico grande y levantado (queda parcialmente bajo las gafas, como apoyado en el puente) -->
-                <g>
-                    <ellipse cx="100" cy="128" rx="35" ry="34" fill="#e2b48c" stroke="#161b22" stroke-width="3"/>
-                    <!-- Nariz -->
-                    <path d="M 86,142 Q 100,110 114,142 Q 100,154 86,142 Z" fill="#161b22"/>
-                    <!-- Boca (sonrisa simétrica y sutil) -->
-                    <line x1="100" y1="154" x2="100" y2="158" stroke="#161b22" stroke-width="3" stroke-linecap="round"/>
-                    <path d="M 90,159 Q 100,162 110,159" fill="none" stroke="#161b22" stroke-width="3" stroke-linecap="round"/>
-                </g>
-
-                <!-- Gafas de Seguridad Industriales -->
-                <g>
-                    <rect x="52" y="85" width="42" height="31" rx="15" fill="rgba(88, 166, 255, 0.28)" stroke="#161b22" stroke-width="4"/>
-                    <rect x="106" y="85" width="42" height="31" rx="15" fill="rgba(88, 166, 255, 0.28)" stroke="#161b22" stroke-width="4"/>
-
-                    <!-- Reflejos en el cristal de las gafas -->
-                    <path d="M 60,92 L 74,92" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
-                    <path d="M 126,92 L 140,92" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
-
-                    <!-- Puente y patillas -->
-                    <rect x="94" y="98" width="12" height="7" fill="#161b22" rx="3.5"/>
-                    <path d="M 52,100 L 42,96" stroke="#161b22" stroke-width="4" stroke-linecap="round"/>
-                    <path d="M 148,100 L 158,96" stroke="#161b22" stroke-width="4" stroke-linecap="round"/>
-                </g>
-            </svg>
+            <div class="links-title">Mientras tanto, encuéntrame en:</div>
+            <div class="links">
+                <a href="https://www.linkedin.com/in/santiago-lopez-osorio-developerbackend" target="_blank"
+                    rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://www.instagram.com/sanloso_/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <span class="email-group">
+                    <a href="mailto:sanloso25@hotmail.com">Email</a>
+                    <button type="button" class="copy-email" data-email="sanloso25@hotmail.com"
+                        aria-label="Copiar correo electrónico al portapapeles">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
+                    <span class="copy-feedback" role="status" aria-live="polite">¡Copiado!</span>
+                </span>
+            </div>
         </div>
 
-        <!-- Dominio de Marca -->
-        <div class="domain-tag">sanloso.com</div>
-
-        <!-- Título Potente -->
-        <h1>Sitio en Construcción</h1>
-
-        <!-- Mensaje -->
-        <p>Estamos estructurando el entorno de desarrollo. Este espacio se encuentra en mantenimiento activo mientras preparamos el despliegue final en GitHub Pages.</p>
-
-        <!-- Barra de Advertencia de Obra Animada -->
-        <div class="progress-indicator">
-            <div class="progress-stripes"></div>
-        </div>
-
-        <!-- Estado en Vivo Animado -->
-        <div class="status-badge">
-            <span class="status-dot"></span>
-            Trabajo de campo activo
+        <!-- Ilustración -->
+        <div class="visual">
+            <div class="sticker-wrapper">
+                <img class="sticker-img" src="assets/developer-desk-code.png"
+                    alt="Ilustración estilo cómic en blanco y negro de un escritorio de desarrollador: una mano escribe en el teclado frente a un monitor con código, rodeado de una pila de libros técnicos, café, lápices, papeles arrugados y una pizarra con fórmulas y un diagrama de flujo"
+                    width="1200" height="670" loading="eager">
+            </div>
         </div>
     </div>
 
     <script>
-        var panel = document.querySelector('.industrial-panel');
-        var canHover = window.matchMedia('(pointer: fine)').matches;
-        var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var copyBtn = document.querySelector('.copy-email');
+        var feedback = document.querySelector('.copy-feedback');
+        var feedbackTimer;
 
-        if (panel && canHover && !reducedMotion) {
-            panel.addEventListener('mouseenter', function () {
-                panel.classList.add('has-spotlight');
-            });
-            panel.addEventListener('mouseleave', function () {
-                panel.classList.remove('has-spotlight');
-            });
-            panel.addEventListener('mousemove', function (e) {
-                var rect = panel.getBoundingClientRect();
-                var x = ((e.clientX - rect.left) / rect.width) * 100;
-                var y = ((e.clientY - rect.top) / rect.height) * 100;
-                panel.style.setProperty('--mx', x + '%');
-                panel.style.setProperty('--my', y + '%');
+        if (copyBtn) {
+            copyBtn.addEventListener('click', function () {
+                var email = copyBtn.getAttribute('data-email');
+
+                function showFeedback() {
+                    feedback.classList.add('visible');
+                    clearTimeout(feedbackTimer);
+                    feedbackTimer = setTimeout(function () {
+                        feedback.classList.remove('visible');
+                    }, 2000);
+                }
+
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(email).then(showFeedback);
+                } else {
+                    var temp = document.createElement('textarea');
+                    temp.value = email;
+                    temp.style.position = 'fixed';
+                    temp.style.opacity = '0';
+                    document.body.appendChild(temp);
+                    temp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(temp);
+                    showFeedback();
+                }
             });
         }
     </script>
 </body>
+
 </html>
