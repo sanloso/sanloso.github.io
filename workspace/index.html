@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Workspace | Santiago López Osorio</title>
+    <meta name="description"
+        content="El escritorio de Santiago López Osorio: proyectos, experiencia y stack, notas personales y contacto. Acércate a cada pantalla.">
+    <meta property="og:title" content="Workspace | Santiago López Osorio">
+    <meta property="og:description"
+        content="Una guardia más. Un último deploy. Explora el setup y acércate a cada pantalla.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sanloso.com/workspace/">
+    <meta property="og:image" content="https://sanloso.com/assets/setup-bg-1280.jpg">
+    <meta name="theme-color" content="#060608">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23121214'/%3E%3Crect x='24' y='40' width='38' height='32' rx='8' fill='%234daafc'/%3E%3Cpath d='M62 48 q15 0 15 8 t-15 8' fill='none' stroke='%234daafc' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M34 36 q5 -6 0 -12 q-5 -6 0 -12' stroke='%234daafc' stroke-width='4' fill='none' stroke-linecap='round' opacity='0.8'/%3E%3Cpath d='M48 36 q5 -6 0 -12 q-5 -6 0 -12' stroke='%234daafc' stroke-width='4' fill='none' stroke-linecap='round' opacity='0.8'/%3E%3C/svg%3E">
+    <link rel="preload" as="image" href="../assets/setup-bg-1280.jpg" fetchpriority="high">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            /* Proporción real de la imagen (2752 × 1536) */
+            --scene-ratio: 1.7917;
+
+            --bg: #060608;
+            --surface: rgba(12, 12, 16, 0.94);
+            --border: #2e2e3a;
+            --text: #f2f2eb;
+            --text-muted: #a4a4b8;
+            --text-subtle: #8a8a99;
+            --accent: #ff733e;
+            --focus: #ffb38f;
+
+            --lamp-filter: brightness(1) contrast(1.05);
+            --glow-color: rgba(255, 150, 90, 0.45);
+            --hotspot-tint: rgba(255, 140, 80, 0.12);
+
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            --camera-duration: 0.9s;
+            --panel-width: 440px;
+            --gutter: clamp(20px, 5vw, 70px);
+        }
+
+        /* Modo luces apagadas */
+        body.lights-off {
+            --lamp-filter: brightness(0.3) contrast(1.2);
+            --glow-color: rgba(90, 200, 255, 0.85);
+            --hotspot-tint: rgba(90, 200, 255, 0.3);
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button {
+            font: inherit;
+            color: inherit;
+            touch-action: manipulation;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--focus);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
+
+        /* --- CÁMARA + ESCENA ---
+           La escena mantiene la proporción de la foto y cubre el viewport,
+           así los hotspots (en % de la escena) siempre caen sobre las pantallas.
+           La cámara se queda en (0,0) y el encuadre se hace solo con transform:
+           Chrome no pinta contenido en coordenadas negativas aunque luego se transforme. */
+        .stage {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        .camera {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: max(100vw, calc(100dvh * var(--scene-ratio)));
+            height: max(100dvh, calc(100vw / var(--scene-ratio)));
+            transform-origin: 0 0;
+            /* Encuadre en reposo: imagen pegada a la derecha y centrada en vertical */
+            transform: translate(calc(100vw - 100%), calc(50dvh - 50%));
+            transition: transform var(--camera-duration) var(--ease-out);
+            z-index: 1;
+        }
+
+        .scene {
+            position: absolute;
+            inset: 0;
+        }
+
+        .scene-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            filter: var(--lamp-filter);
+            transition: filter 0.6s ease;
+        }
+
+        /* Viñeta para legibilidad del texto */
+        .scene-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(90deg,
+                    rgba(6, 6, 9, 0.94) 0%,
+                    rgba(6, 6, 9, 0.75) 25%,
+                    rgba(6, 6, 9, 0.15) 50%,
+                    transparent 100%);
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            z-index: 2;
+        }
+
+        body.is-zoomed .scene-overlay {
+            opacity: 0;
+        }
+
+        /* --- HOTSPOTS --- */
+        .hotspot {
+            position: absolute;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        #spot-laptop {
+            left: 20.3%;
+            top: 39.5%;
+            width: 14.5%;
+            height: 19%;
+        }
+
+        #spot-main {
+            left: 36.3%;
+            top: 31.2%;
+            width: 27.9%;
+            height: 29.6%;
+        }
+
+        #spot-vert {
+            left: 65.1%;
+            top: 23.3%;
+            width: 14.6%;
+            height: 45.6%;
+        }
+
+        #spot-lamp {
+            left: 40%;
+            top: 28%;
+            width: 20.5%;
+            height: 3.4%;
+        }
+
+        .hotspot:hover,
+        .hotspot:focus-visible,
+        .hotspot.is-linked {
+            background: var(--hotspot-tint);
+            border-color: rgba(255, 200, 170, 0.55);
+            box-shadow: 0 0 30px var(--glow-color), inset 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        body.is-zoomed .hotspot {
+            pointer-events: none;
+        }
+
+        /* --- CAPA DE INTERFAZ --- */
+        .ui-layer {
+            position: relative;
+            z-index: 10;
+            height: 100dvh;
+            padding: max(var(--gutter), env(safe-area-inset-top)) var(--gutter) max(28px, env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 32px;
+            pointer-events: none;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        body.is-zoomed .ui-layer {
+            opacity: 0;
+            transform: translateX(-32px);
+        }
+
+        .ui-layer a,
+        .ui-layer button {
+            pointer-events: auto;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .home-link {
+            font-family: 'Space Grotesk', -apple-system, sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--text);
+            text-decoration: none;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .home-link:hover {
+            color: var(--accent);
+        }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 0 16px;
+            background: rgba(14, 14, 18, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn-ghost:hover {
+            color: #fff;
+            border-color: #555566;
+        }
+
+        .btn-ghost svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .btn-ghost[aria-pressed="false"] .icon-bulb {
+            opacity: 0.45;
+        }
+
+        .brand-subtitle {
+            font-family: Georgia, "Times New Roman", serif;
+            font-style: italic;
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            color: var(--text-subtle);
+            line-height: 1;
+        }
+
+        .visual-title {
+            font-family: 'Space Grotesk', -apple-system, sans-serif;
+            font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            margin-top: 8px;
+            max-width: 12ch;
+            min-height: 2.2em;
+            /* reserva dos líneas: sin saltos mientras se escribe */
+        }
+
+        .cursor-block {
+            display: inline-block;
+            width: 0.42em;
+            height: 0.8em;
+            margin-left: 8px;
+            vertical-align: -0.05em;
+            background-color: var(--text);
+            animation: blink 1.1s steps(1) infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 44px;
+            background: none;
+            border: 0;
+            color: var(--text-muted);
+            font-size: clamp(1rem, 1.6vw, 1.15rem);
+            text-align: left;
+            cursor: pointer;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .nav-link small {
+            color: var(--text-subtle);
+            font-size: 0.8em;
+        }
+
+        .nav-link .arrow {
+            color: var(--accent);
+            font-weight: 700;
+            opacity: 0;
+            transform: translateX(-6px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link:focus-visible,
+        .nav-link.is-linked {
+            color: #fff;
+            transform: translateX(8px);
+        }
+
+        .nav-link:hover .arrow,
+        .nav-link:focus-visible .arrow,
+        .nav-link.is-linked .arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .footer-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px 24px;
+            font-size: 0.85rem;
+            color: var(--text-subtle);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 18px;
+        }
+
+        kbd {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.8em;
+            padding: 1px 6px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+        }
+
+        /* --- FONDO CLICABLE: cualquier click fuera del panel vuelve al setup --- */
+        .panel-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            cursor: zoom-out;
+            display: none;
+        }
+
+        body.panel-open .panel-backdrop {
+            display: block;
+        }
+
+        /* --- BOTÓN VOLVER (con el panel abierto) --- */
+        .zoom-back-btn {
+            position: fixed;
+            top: max(24px, env(safe-area-inset-top));
+            left: var(--gutter);
+            z-index: 60;
+            background: rgba(14, 14, 20, 0.85);
+            color: #fff;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s, border-color 0.2s ease;
+        }
+
+        body.panel-open .zoom-back-btn {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            transition-delay: 0s;
+        }
+
+        .zoom-back-btn:hover {
+            border-color: var(--accent);
+        }
+
+        /* --- PANEL DE CONTENIDO --- */
+        .panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            z-index: 50;
+            width: var(--panel-width);
+            max-width: 100%;
+            height: 100dvh;
+            padding: 64px 44px max(40px, env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 32px;
+            overflow-y: auto;
+            background: var(--surface);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-left: 1px solid #262632;
+            box-shadow: -20px 0 60px rgba(0, 0, 0, 0.85);
+            transform: translateX(105%);
+            visibility: hidden;
+            transition: transform 0.5s var(--ease-out), visibility 0s linear 0.5s;
+        }
+
+        .panel.open {
+            transform: translateX(0);
+            visibility: visible;
+            transition-delay: 0s;
+        }
+
+        .panel-badge {
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .panel h2 {
+            font-family: 'Space Grotesk', -apple-system, sans-serif;
+            font-size: 2rem;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .panel h2:focus {
+            outline: none;
+        }
+
+        .panel p {
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        .panel-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-top: 24px;
+        }
+
+        .panel-links[hidden] {
+            display: none;
+        }
+
+        .panel-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 44px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .panel-links a::before {
+            content: ">";
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .panel-links a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        /* --- MÓVIL / TABLET --- */
+        @media (max-width: 767px) {
+            .camera {
+                transform: translate(calc(50vw - 50%), calc(50dvh - 50%));
+            }
+
+            .scene-overlay {
+                background: linear-gradient(0deg,
+                        rgba(6, 6, 9, 0.96) 0%,
+                        rgba(6, 6, 9, 0.8) 45%,
+                        rgba(6, 6, 9, 0.2) 75%,
+                        rgba(6, 6, 9, 0.5) 100%);
+            }
+
+            .brand-block {
+                margin-top: auto;
+            }
+
+            /* El panel pasa a ser una hoja inferior */
+            .panel {
+                top: auto;
+                bottom: 0;
+                width: 100%;
+                height: auto;
+                max-height: 60dvh;
+                padding: 32px 24px max(28px, env(safe-area-inset-bottom));
+                border-left: 0;
+                border-top: 1px solid #262632;
+                border-radius: 16px 16px 0 0;
+                box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.85);
+                transform: translateY(105%);
+            }
+
+            .panel h2 {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* Sin ratón: las pistas de teclado no aplican */
+        @media (hover: none) {
+            .hint-keys {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            :root {
+                --camera-duration: 0s;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1 class="sr-only" id="page-title-sr">Workspace de Santiago López Osorio</h1>
+
+    <button type="button" class="btn-ghost zoom-back-btn" id="btn-back">
+        <span aria-hidden="true">←</span> Volver al setup <kbd class="hint-keys">Esc</kbd>
+    </button>
+
+    <!-- Cámara escénica: el zoom se calcula a partir de la posición real de cada pantalla -->
+    <div class="stage">
+    <div class="camera" id="camera">
+        <div class="scene" id="scene">
+            <!-- Carga progresiva: vista previa ligera y luego la foto a resolución completa -->
+            <img class="scene-img" id="scene-img" src="../assets/setup-bg-1280.jpg"
+                data-full="../assets/setup-bg-full.jpg" width="2752" height="1536" fetchpriority="high"
+                alt="Escritorio de desarrollo de noche: una laptop sobre un soporte, un monitor central con código, un monitor vertical con documentación, lámpara de barra, Mac mini, teclado, micrófono, taza y una planta.">
+            <button type="button" class="hotspot" id="spot-laptop" data-screen="laptop"
+                aria-label="Acercar a la laptop: Proyectos destacados"></button>
+            <button type="button" class="hotspot" id="spot-main" data-screen="main"
+                aria-label="Acercar al monitor central: Experiencia y stack"></button>
+            <button type="button" class="hotspot" id="spot-vert" data-screen="vert"
+                aria-label="Acercar al monitor vertical: Modo personal y blog"></button>
+            <button type="button" class="hotspot" id="spot-lamp" data-lamp
+                aria-label="Encender o apagar la lámpara"></button>
+        </div>
+    </div>
+    </div>
+
+    <div class="scene-overlay" aria-hidden="true"></div>
+
+    <div class="ui-layer" id="ui-layer">
+        <header class="top-bar">
+            <a class="home-link" href="/">sanloso.com</a>
+            <button type="button" class="btn-ghost" id="btn-toggle-light" aria-pressed="true">
+                <svg class="icon-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 18h6"></path>
+                    <path d="M10 22h4"></path>
+                    <path
+                        d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14">
+                    </path>
+                </svg>
+                Luz
+            </button>
+        </header>
+
+        <div class="brand-block" aria-hidden="true">
+            <div class="brand-subtitle">workspace</div>
+            <div class="visual-title"><span id="typewriter-name"></span><span class="cursor-block"></span></div>
+        </div>
+
+        <nav aria-label="Pantallas del escritorio">
+            <ul class="nav-menu">
+                <li><button type="button" class="nav-link" data-screen="laptop"><span class="arrow"
+                            aria-hidden="true">&gt;</span> Proyectos destacados <small>· Laptop</small></button></li>
+                <li><button type="button" class="nav-link" data-screen="main"><span class="arrow"
+                            aria-hidden="true">&gt;</span> Experiencia &amp; stack <small>· Monitor 1</small></button>
+                </li>
+                <li><button type="button" class="nav-link" data-screen="vert"><span class="arrow"
+                            aria-hidden="true">&gt;</span> Modo personal / blog <small>· Monitor 2</small></button></li>
+                <li><button type="button" class="nav-link" data-screen="contact"><span class="arrow"
+                            aria-hidden="true">&gt;</span> Contacto directo</button></li>
+            </ul>
+        </nav>
+
+        <footer class="footer-bar">
+            <div>Una guardia más. Un último deploy.</div>
+            <div class="hint-keys">Click en una pantalla para acercar · <kbd>Esc</kbd> para alejar</div>
+        </footer>
+    </div>
+
+    <div class="panel-backdrop" id="panel-backdrop" aria-hidden="true"></div>
+
+    <section class="panel" id="side-panel" role="dialog" aria-labelledby="panel-title" aria-describedby="panel-desc"
+        tabindex="-1">
+        <div>
+            <div class="panel-badge" id="panel-tag"></div>
+            <h2 id="panel-title" tabindex="-1"></h2>
+            <p id="panel-desc"></p>
+            <ul class="panel-links" id="panel-links" hidden>
+                <li><a href="https://www.linkedin.com/in/santiago-lopez-osorio-developerbackend" target="_blank"
+                        rel="noopener noreferrer">LinkedIn</a></li>
+                <li><a href="https://www.instagram.com/sanloso_/" target="_blank"
+                        rel="noopener noreferrer">Instagram</a></li>
+                <li><a href="mailto:sanloso25@hotmail.com">sanloso25@hotmail.com</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <script>
+        const screenData = {
+            laptop: {
+                tag: "Screen 01 // Laptop",
+                title: "Proyectos destacados",
+                desc: "Repositorios seleccionados, arquitecturas cliente-servidor y proyectos de código abierto optimizados para alto rendimiento."
+            },
+            main: {
+                tag: "Screen 02 // Monitor central",
+                title: "Experiencia & stack",
+                desc: "Desarrollo full-stack integral, APIs distribuidas, microservicios y despliegues en infraestructura cloud moderna."
+            },
+            vert: {
+                tag: "Screen 03 // Monitor vertical",
+                title: "Modo personal & blog",
+                desc: "Notas personales, lecturas técnicas, experimentación con diseño y aprendizajes continuos fuera del código diario."
+            },
+            contact: {
+                tag: "Desk // Conexión",
+                title: "Contacto directo",
+                desc: "Disponible para desarrollo de alto impacto y colaboraciones técnicas. Escríbeme por cualquiera de estos canales:",
+                links: true
+            }
+        };
+
+        const body = document.body;
+        const camera = document.getElementById('camera');
+        const scene = document.getElementById('scene');
+        const uiLayer = document.getElementById('ui-layer');
+        const panel = document.getElementById('side-panel');
+        const panelTag = document.getElementById('panel-tag');
+        const panelTitle = document.getElementById('panel-title');
+        const panelDesc = document.getElementById('panel-desc');
+        const panelLinks = document.getElementById('panel-links');
+        const btnBack = document.getElementById('btn-back');
+        const backdrop = document.getElementById('panel-backdrop');
+        const btnLight = document.getElementById('btn-toggle-light');
+        const mobileQuery = window.matchMedia('(max-width: 767px)');
+
+        const SOURCE_WIDTH = 2752;
+        const MAX_UPSCALE = 2.2;
+
+        // --- Imagen a resolución completa: se cambia solo cuando ya está decodificada (sin parpadeo) ---
+        const sceneImg = document.getElementById('scene-img');
+        function loadFullImage() {
+            const full = new Image();
+            full.src = sceneImg.dataset.full;
+            full.decode()
+                .then(() => { sceneImg.src = full.src; })
+                .catch(() => { });
+        }
+
+        if (document.readyState === 'complete') loadFullImage();
+        else window.addEventListener('load', loadFullImage, { once: true });
+
+        let currentKey = null;
+        let lastTrigger = null;
+
+        // --- Luces ON / OFF ---
+        function toggleLight() {
+            const isOff = body.classList.toggle('lights-off');
+            btnLight.setAttribute('aria-pressed', String(!isOff));
+        }
+
+        btnLight.addEventListener('click', toggleLight);
+        document.querySelector('[data-lamp]').addEventListener('click', toggleLight);
+
+        // --- Cámara: centra la pantalla elegida en el área libre que deja el panel ---
+        function focusCamera(key) {
+            const spot = document.getElementById(`spot-${key}`);
+            if (!spot) {
+                camera.style.transform = '';
+                return;
+            }
+
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            const isMobile = mobileQuery.matches;
+            const panelSize = isMobile ? panel.offsetHeight : panel.offsetWidth;
+
+            // Área visible disponible (sin el panel)
+            const areaW = isMobile ? vw : vw - panelSize;
+            const areaH = isMobile ? vh - panelSize : vh;
+
+            // Posición de la pantalla dentro de la escena (la cámara tiene su origen en 0,0)
+            const x = spot.offsetLeft;
+            const y = spot.offsetTop;
+            const w = spot.offsetWidth;
+            const h = spot.offsetHeight;
+
+            // Tope de zoom según la resolución real de la foto: no ampliar cada píxel
+            // de la imagen a más de MAX_UPSCALE píxeles físicos de pantalla (evita el pixelado)
+            const devicePxPerImagePx = (scene.offsetWidth * window.devicePixelRatio) / SOURCE_WIDTH;
+            const maxScale = Math.max(1.15, MAX_UPSCALE / devicePxPerImagePx);
+            const fill = key === 'laptop' ? 0.6 : 0.86;
+            const scale = Math.min((areaW * fill) / w, (areaH * 0.8) / h, maxScale);
+            const tx = areaW / 2 - (x + w / 2) * scale;
+            const ty = areaH / 2 - (y + h / 2) * scale;
+
+            camera.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+        }
+
+        // --- Abrir / cerrar ---
+        function openScreen(key, trigger) {
+            const data = screenData[key];
+            if (!data) return;
+
+            currentKey = key;
+            lastTrigger = trigger || null;
+
+            panelTag.textContent = data.tag;
+            panelTitle.textContent = data.title;
+            panelDesc.textContent = data.desc;
+            panelLinks.hidden = !data.links;
+
+            const isScreen = key !== 'contact';
+            body.classList.toggle('is-zoomed', isScreen);
+            body.classList.add('panel-open');
+            panel.classList.add('open');
+            uiLayer.inert = true;
+            scene.inert = true;
+
+            // El panel ya tiene tamaño (aunque esté fuera de pantalla), así que la cámara lo tiene en cuenta
+            focusCamera(isScreen ? key : null);
+
+            history.replaceState(null, '', `#${key}`);
+            panelTitle.focus({ preventScroll: true });
+        }
+
+        function closeScreen() {
+            if (!currentKey) return;
+
+            currentKey = null;
+            body.classList.remove('is-zoomed', 'panel-open');
+            panel.classList.remove('open');
+            uiLayer.inert = false;
+            scene.inert = false;
+            camera.style.transform = '';
+
+            history.replaceState(null, '', location.pathname + location.search);
+            if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus({ preventScroll: true });
+        }
+
+        btnBack.addEventListener('click', closeScreen);
+        backdrop.addEventListener('click', closeScreen);
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeScreen();
+        });
+
+        window.addEventListener('resize', () => {
+            if (currentKey && currentKey !== 'contact') focusCamera(currentKey);
+        });
+
+        // --- Menú ↔ pantallas (resaltado cruzado) ---
+        document.querySelectorAll('[data-screen]').forEach((el) => {
+            const key = el.dataset.screen;
+            const partners = document.querySelectorAll(`[data-screen="${key}"]`);
+            const setLinked = (on) => partners.forEach((p) => p !== el && p.classList.toggle('is-linked', on));
+
+            el.addEventListener('mouseenter', () => setLinked(true));
+            el.addEventListener('mouseleave', () => setLinked(false));
+            el.addEventListener('focus', () => setLinked(true));
+            el.addEventListener('blur', () => setLinked(false));
+            el.addEventListener('click', () => {
+                setLinked(false);
+                openScreen(key, el);
+            });
+        });
+
+        // --- Enlace directo: /workspace/#laptop abre esa pantalla ---
+        const initialKey = location.hash.slice(1);
+        if (screenData[initialKey]) {
+            requestAnimationFrame(() => openScreen(initialKey, document.querySelector(`.nav-link[data-screen="${initialKey}"]`)));
+        }
+
+        // --- Typewriter (decorativo; el nombre real está en el h1 accesible) ---
+        const fullName = "Santiago López Osorio";
+        const typewriterEl = document.getElementById('typewriter-name');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (reduceMotion) {
+            typewriterEl.textContent = fullName;
+        } else {
+            let charIndex = 0;
+            const type = () => {
+                if (charIndex < fullName.length) {
+                    typewriterEl.textContent += fullName.charAt(charIndex++);
+                    setTimeout(type, Math.floor(Math.random() * 35) + 60);
+                }
+            };
+            setTimeout(type, 700);
+        }
+    </script>
+</body>
+
+</html>

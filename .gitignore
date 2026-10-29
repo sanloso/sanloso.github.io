@@ -1,2 +1,6 @@
 .DS_Store
 */.DS_Store
+
+# Version original del workspace: solo local, no publica
+workspace/original/
+assets/setup-bg.jpg
